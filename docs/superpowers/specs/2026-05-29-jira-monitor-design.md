@@ -95,6 +95,7 @@ API Token 模式下 JIRA 不会主动推送。webhook 需要公网 HTTPS 回调 
   notify: { newAssigned, statusChanged, reassignedAway },
   startAtLogin, lastPollAt }
 ```
+三类通知开关默认全部开启（含 `reassignedAway`）。
 
 ### Event
 ```
