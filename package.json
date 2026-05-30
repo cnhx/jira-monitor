@@ -1,0 +1,37 @@
+{
+  "name": "jira-monitor",
+  "version": "0.1.0",
+  "description": "macOS 菜单栏 JIRA 单子监控",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "package": "electron-vite build && electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.bhua.jira-monitor",
+    "files": [
+      "out/**/*",
+      "resources/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "electron": "^42.3.0",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.3",
+    "vitest": "^4.1.7"
+  },
+  "dependencies": {
+    "electron-store": "^11.0.2"
+  }
+}
