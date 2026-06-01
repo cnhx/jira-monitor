@@ -1,4 +1,4 @@
-import { ipcMain, shell } from "electron";
+import { ipcMain, shell, app } from "electron";
 import { JiraClient } from "../jira/client";
 import { loadConfig, saveConfig, isConfigured } from "../core/config";
 import { loadSnapshot } from "../core/snapshot";
@@ -33,7 +33,11 @@ export function registerIpc(ctx: IpcContext): void {
     }
   });
 
-  ipcMain.handle("saveConfig", (_e, patch) => saveConfig(patch));
+  ipcMain.handle("saveConfig", (_e, patch) => {
+    const cfg = saveConfig(patch);
+    app.setLoginItemSettings({ openAtLogin: cfg.startAtLogin });
+    return cfg;
+  });
 
   ipcMain.handle("getTransitions", async (_e, key: string) => {
     const c = ctx.getClient();

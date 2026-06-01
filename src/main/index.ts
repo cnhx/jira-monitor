@@ -70,6 +70,8 @@ app.whenReady().then(async () => {
   };
   registerIpc(ctx);
 
+  app.setLoginItemSettings({ openAtLogin: loadConfig().startAtLogin });
+
   // 前台/后台/idle 自适应
   win.on("show", () => poller.setMode("active"));
   win.on("hide", () => poller.setMode("background"));
