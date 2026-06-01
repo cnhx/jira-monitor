@@ -66,6 +66,7 @@ app.whenReady().then(async () => {
     getClient: () => client,
     rebuildClient: async () => { buildClient(); if (client) myAccountId = (await client.myself().catch(() => ({ accountId: "" }))).accountId; },
     refreshNow: () => poller.pollOnce().then(() => { win.webContents.send("update"); }),
+    startPolling: () => poller.start(),
     getConnState: () => connState
   };
   registerIpc(ctx);

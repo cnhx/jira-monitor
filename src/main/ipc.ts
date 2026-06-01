@@ -7,8 +7,9 @@ import { Issue } from "../core/types";
 
 export interface IpcContext {
   getClient(): JiraClient | null;
-  rebuildClient(): void;
+  rebuildClient(): Promise<void>;
   refreshNow(): Promise<void>;
+  startPolling(): void;
   getConnState(): string;
 }
 
@@ -25,8 +26,8 @@ export function registerIpc(ctx: IpcContext): void {
       await client.myself();
       saveToken(p.token);
       saveConfig({ siteUrl: p.siteUrl, email: p.email });
-      ctx.rebuildClient();
-      await ctx.refreshNow();
+      await ctx.rebuildClient();
+      ctx.startPolling();
       return { ok: true };
     } catch (e: any) {
       return { ok: false, error: e?.kind === "auth" ? "邮箱或 token 无效" : (e?.message ?? "连接失败") };
