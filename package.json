@@ -2,6 +2,7 @@
   "name": "jira-monitor",
   "version": "0.1.0",
   "description": "macOS 菜单栏 JIRA 单子监控",
+  "author": "bhua <svampire@gmail.com>",
   "main": "out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
