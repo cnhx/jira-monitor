@@ -52,5 +52,7 @@ export function registerIpc(ctx: IpcContext): void {
     shell.openExternal(`${siteUrl.replace(/\/+$/, "")}/browse/${key}`);
   });
 
+  ipcMain.handle("openExternalUrl", (_e, url: string) => shell.openExternal(url));
+
   ipcMain.handle("refreshNow", () => ctx.refreshNow());
 }

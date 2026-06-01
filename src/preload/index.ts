@@ -8,6 +8,7 @@ const api: RendererApi = {
   getTransitions: (key) => ipcRenderer.invoke("getTransitions", key),
   applyTransition: (key, id) => ipcRenderer.invoke("applyTransition", key, id),
   openIssue: (key) => ipcRenderer.invoke("openIssue", key),
+  openExternalUrl: (url) => ipcRenderer.invoke("openExternalUrl", url),
   refreshNow: () => ipcRenderer.invoke("refreshNow"),
   onUpdate: (cb) => ipcRenderer.on("update", () => cb())
 };

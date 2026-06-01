@@ -10,6 +10,7 @@ export interface RendererApi {
   getTransitions(key: string): Promise<Transition[]>;
   applyTransition(key: string, transitionId: string): Promise<{ ok: boolean; error?: string }>;
   openIssue(key: string): Promise<void>;
+  openExternalUrl(url: string): Promise<void>;
   refreshNow(): Promise<void>;
   onUpdate(cb: () => void): void;
 }
